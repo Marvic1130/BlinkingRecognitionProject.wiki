@@ -52,4 +52,6 @@
     1. 메인페이지 html, css 작업
     2. 작업하며 레이아웃 수정
 
+![캡스톤1](https://user-images.githubusercontent.com/63177849/194087797-2b30c44d-7e1a-4382-87ef-ccb634925878.png)
+![캡스톤2](https://user-images.githubusercontent.com/63177849/194087816-481fe86f-8a1b-45c0-bec5-cd89c1d01078.png)
 
