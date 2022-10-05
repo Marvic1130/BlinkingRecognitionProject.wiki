@@ -48,5 +48,8 @@
     2. mysql db 연동 및 model 구조화 작업
         * user model
         * class model
+- 프론트 진행 상황
+    1. 메인페이지 html, css 작업
+    2. 작업하며 레이아웃 수정
 
 
