@@ -44,7 +44,7 @@
 - 백엔드 진행 상황
     1. 서버 구축(node.js 의 express)
     2. mysql db 연동 및 model 구조화 작업
-    -user model
+    user model
         
 
 
