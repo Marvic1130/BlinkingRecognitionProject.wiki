@@ -59,9 +59,43 @@
 ## 221012 회의 내용 및 진행상황
 
 ### 진행 상황
+* **프로젝트 수정**<br/> 
+    눈 깜박임과 지역변수를 통한 집중도 테스트 -> **눈 깜박임과 지역변수를 통하여 강의 평가의 정확성 측정 할 
+    수 있는 강의 평가 사이트 제작**
+* **변경 이유**<br/>
+    프로젝트를 진행함에 있어서 확실한 목적성이 없어 프로젝트가 유동적으로 변하고 그에 따라 UI가 계속적으로 
+    변해, 확실한 목적성이 있는 프로젝트로 변경
+
+### 프로젝트 UI
+<초기 페이지><br/>
+![로그인 페이지2](https://user-images.githubusercontent.com/96903384/195367662-6ecba8f4-d8af-475e-9ba1-84ed3927ec67.PNG)
+
+<회원가입 페이지><br/>
+ _교수 회원가입과 학생 회원가입 분류_<br/>
+![화원가입2](https://user-images.githubusercontent.com/96903384/195367731-064a8ef3-41fe-4a04-878e-6b3ab54ad94a.PNG)
+
+<학생 페이지><br/>
+![기본페이지2](https://user-images.githubusercontent.com/96903384/195368202-1b6a14d1-0f1d-433f-9dd4-6da253e2c380.PNG)
+
+![수업등록후 페이지](https://user-images.githubusercontent.com/96903384/195368447-6d8b2c82-f685-4d67-8524-2657d3b186e8.PNG)
+
+![강의평가2](https://user-images.githubusercontent.com/96903384/195368868-72ce1a5c-57ef-4462-94d7-215cf1a717bc.PNG)
+
+<교수 페이지><br/>
+
+![2222](https://user-images.githubusercontent.com/96903384/195379412-65db6a95-940b-4c50-9333-af44e5180242.PNG)
+
+![수업등록후 페이지](https://user-images.githubusercontent.com/96903384/195368447-6d8b2c82-f685-4d67-8524-2657d3b186e8.PNG)
+
+![수업등록](https://user-images.githubusercontent.com/96903384/195369371-3a05ec26-3aeb-47ed-aa86-c3e5d1e4f0b6.PNG)
+
+![그래프2](https://user-images.githubusercontent.com/96903384/195369401-9be03562-641c-4661-8105-f218d7975358.PNG)
 
 - 백엔드 진행 상황
+    1. 프로젝트 수정에 따른 모델 수정
+    2. Routers 생성 및 모듈화를 위해 Controlers에 콜백 함수 작성
 
+![모듈화](https://user-images.githubusercontent.com/96903384/195375527-ac837485-302e-4737-8d35-daf2be7411c8.PNG)
 - 프론트 진행 상황
     1. 로그인 페이지 작업
     2. 작업하며 새로운 레이아웃 수정 진행중
