@@ -93,9 +93,10 @@
 
 - 백엔드 진행 상황
     1. 프로젝트 수정에 따른 모델 수정
-    2. Routers 생성 및 모듈화를 위해 Controlers에 콜백 함수 작성
+    2. Routers 생성 및 모듈화를 위해 Controllers에 콜백 함수 작성
 
-![모듈화](https://user-images.githubusercontent.com/96903384/195375527-ac837485-302e-4737-8d35-daf2be7411c8.PNG)
+![controllers](https://user-images.githubusercontent.com/96903384/195380765-cba0df9e-3cf0-4041-90b0-863e0b1c438d.PNG)
+
 - 프론트 진행 상황
     1. 로그인 페이지 작업
     2. 작업하며 새로운 레이아웃 수정 진행중
