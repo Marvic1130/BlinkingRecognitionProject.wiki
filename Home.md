@@ -55,3 +55,17 @@
 ![캡스톤1](https://user-images.githubusercontent.com/63177849/194087797-2b30c44d-7e1a-4382-87ef-ccb634925878.png)
 ![캡스톤2](https://user-images.githubusercontent.com/63177849/194087816-481fe86f-8a1b-45c0-bec5-cd89c1d01078.png)
 
+
+## 221012 회의 내용 및 진행상황
+
+### 진행 상황
+
+- 백엔드 진행 상황
+
+- 프론트 진행 상황
+    1. 로그인 페이지 작업
+    2. 작업하며 새로운 레이아웃 수정 진행중
+
+![캡스톤 로그인 페이지](https://user-images.githubusercontent.com/63177849/195348891-c0d3d307-bc2b-4368-960e-88599ec9cdd6.jpg)
+
+
