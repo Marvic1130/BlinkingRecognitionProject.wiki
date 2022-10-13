@@ -92,7 +92,7 @@
 ![그래프2](https://user-images.githubusercontent.com/96903384/195369401-9be03562-641c-4661-8105-f218d7975358.PNG)
 
 - 백엔드 진행 상황
-    1. 프로젝트 수정에 따른 모델 수정
+    1. 프로젝트 수정에 따른 user DB모델 수정
     2. Routers 생성 및 모듈화를 위해 Controllers에 콜백 함수 작성
 
 ![controllers](https://user-images.githubusercontent.com/96903384/195380765-cba0df9e-3cf0-4041-90b0-863e0b1c438d.PNG)
