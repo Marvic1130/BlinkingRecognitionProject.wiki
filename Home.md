@@ -111,4 +111,45 @@
 - 백엔드 진행 상황
 
 - 프론트 진행 상황
-    1. 로그인 페이지, 수업 등록, 수업 목록 페이지 구현
+    1. 로그인 페이지, 교수 수업 등록, 수업 목록 페이지 구현
+
+- 프론트 UI
+* 초기 로그인 페이지
+
+<img src = "https://user-images.githubusercontent.com/63177849/195348891-c0d3d307-bc2b-4368-960e-88599ec9cdd6.jpg" width = "650" height = "350"/>
+
+* 교수 수업 등록, 수업 목록 페이지
+
+<img src = "https://user-images.githubusercontent.com/63177849/196685510-1c33f8bf-f669-414e-9a79-5d8e9704e842.jpg" width = "650" height = "350"/>
+
+-> 플러스 버튼을 클릭하면
+
+<img src = "https://user-images.githubusercontent.com/63177849/196685573-23650d67-261c-42d3-a26d-fcd2c1c0ee75.jpg" width ="650" height = "350"/>
+
+-> 수업 등록 UI가 뜹니다.
+
+<img src = "https://user-images.githubusercontent.com/63177849/196685595-2ccc252a-6bcc-4714-a630-53d7f76a977d.jpg" width = "650" height = "350"/>
+
+-> 수업등록에 필요한 정보를 넣고 등록하기를 클릭하면 수업 목록이 뜹니다.
+
+* 사이드 메뉴
+
+<img src = "https://user-images.githubusercontent.com/63177849/196687612-3ee311b3-c24e-4eda-ab78-31a03185bed5.jpg" width = "350" height = "500"/>
+
+
+- 프론트 로그인 페이지, 교수 수업 등록, 수업 목록 페이지 코드 리뷰
+
+* 로그인 페이지 html, css
+
+![login](https://user-images.githubusercontent.com/63177849/196683349-4f53e94d-dccc-46b4-af2b-1ed16b1b79b7.jpg)
+![loginCss1](https://user-images.githubusercontent.com/63177849/196683353-33c5be1b-1d3f-4fd6-a88c-1ae162cef701.jpg)
+![loginCss2](https://user-images.githubusercontent.com/63177849/196683359-e75361b3-039e-4b0b-9fbb-42873755a2da.jpg)
+![loginCss3](https://user-images.githubusercontent.com/63177849/196683362-6982c412-5b4b-4b9e-a30e-967944f623f8.jpg)
+![loginCss4](https://user-images.githubusercontent.com/63177849/196683364-ca1855ca-7c51-4ef0-aabf-58315d1f85ac.jpg)
+
+* 교수 수업 등록, 수업 목록 페이지 html, css, js
+
+![class](https://user-images.githubusercontent.com/63177849/196683500-2820c7a7-9fb8-457c-863b-78a514f889af.jpg)
+![classCss1](https://user-images.githubusercontent.com/63177849/196683505-fe010890-72c8-4523-bcaa-44513ce54d74.jpg)
+![classCss2](https://user-images.githubusercontent.com/63177849/196683507-6f9c9dbe-999d-44c4-a999-535a5bc0ebb3.jpg)
+![classJs](https://user-images.githubusercontent.com/63177849/196683511-830705a9-b6ee-4f8f-b75b-d33d63bf3900.jpg)
