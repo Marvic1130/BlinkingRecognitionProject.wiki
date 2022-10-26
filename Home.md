@@ -102,3 +102,22 @@
     2. 작업하며 새로운 레이아웃 수정 진행중
 
 ![캡스톤 로그인 페이지](https://user-images.githubusercontent.com/63177849/195348891-c0d3d307-bc2b-4368-960e-88599ec9cdd6.jpg)
+
+## 221012 회의 내용 및 진행상황
+
+- 백엔드 진행 사항
+
+- 프론트 진행 사항
+    1. 학생 수업 등록 페이지 작업 완료 (교수와 학생 수업 등록 페이지 구분)
+
+![학생 수업 등록 페이지](https://user-images.githubusercontent.com/63177849/198056587-0d45180a-5423-4d0f-93bf-52fe4cc56025.jpg)
+
+![학생 수업 등록 페이지2](https://user-images.githubusercontent.com/63177849/198056604-a085b3c0-aa02-4ac7-96b3-aa7aeb20a713.jpg)
+
+![수업 등록 페이지3](https://user-images.githubusercontent.com/63177849/198056624-ca9732e9-9d49-4ebd-ba96-3ba2744c0f40.jpg)
+
+* 프론드 핵심 코드 리뷰
+
+![학생 수업 등록 페이지3](https://user-images.githubusercontent.com/63177849/198056914-bac9bf14-5896-4170-9a74-4877f36c0db5.jpg)
+
+-> 평소에는 숨겨져 있는 수업 등록 UI를 +버튼을 클릭하면 나타나고 수업을 선택하고 등록 완료 버튼을 클리하면 수업 목록에 새로운 엘리먼트로 버튼이 추가되는 구조입니다.
