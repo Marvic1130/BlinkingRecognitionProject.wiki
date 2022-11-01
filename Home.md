@@ -291,8 +291,8 @@ print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
 
 ![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
 
-- 프론트 진행상황
-    1. 프로트 페이지 구조도<br>
+## - 프론트 진행상황
+    1. 프로트 페이지 구조도
 ![](https://user-images.githubusercontent.com/63177849/199226181-8f136c6c-04a5-4f4c-b503-c71f0fbd2025.jpg)
 
     2. 백엔드와 연결하여 로그인 및 회원가입 구현
