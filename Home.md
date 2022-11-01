@@ -129,3 +129,68 @@
     3.token의 유효성을 검사하는 middleware 생성
 
 
+1.class 등록
+```javascript
+const { className, professor, department, classTime, place, people } = req.body;
+  
+    try {
+      await Class.create({
+        className,
+        professor,
+        department,
+        classTime,
+        place,
+        people,
+        userId : req.user.userId
+      });
+      return res.json({userId , className, professor, department, classTime, place, people}).redirect("/")
+    } catch (err) {
+      console.log(err);};
+```
+
+2. 검색 기능
+```javascript
+const { keyword } = req.params
+    const item = Class.findAll({
+        where :{
+            [Op.or]: [
+                {
+                    className :{
+                        [Op.like] : `%${keyword}%`
+                    }
+                },
+                {
+                    professor : {
+                        [Op.like] : `%${keyword}%`
+                }
+            }
+            ]
+        }
+    })
+    if(item.length === 0){
+        return res.status(401).json({ message : "일치하는 수업이 없습니다!"})
+    }
+```
+3.token의 유효성을 검사하는 middleware
+```javascript
+if(req.headers.authorization){
+        //Request의 header의 Authorization에서 토큰을 추출
+        let header = req.headers["authorization"]
+        
+        //Authorization에서 'Bearer'가 포함되어 있으므로 split 사용!!
+        let token = header && header.split("")[1]
+        
+        //유효성검사
+        jwt.verify(token, process.env.ACCESS_SECRET, (err,user)=>{
+            if(err) {
+                res.status(404).json(err)
+            }else{
+                req.user = user;
+                next();
+            }
+    })
+    }else{
+        res.status(401).json({error: "Auth Error"})
+    }
+```
+
