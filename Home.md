@@ -1,6 +1,6 @@
-## 220915 회의 내용 및 진행상황
+# 220915 회의 내용 및 진행상황
 
-### 회의 내용
+## 회의 내용
 
 1. 각자 아이디어를 하나씩 가져오기로 해서 아이디어 회의 후 가장 인기가 좋았던
 아이디어인 "인공지능을 이용한 눈 깜빡임 횟수를 통해 집중도를 검출하는 프로젝트" 선정
@@ -8,7 +8,7 @@
 2. 카메라로 사람의 눈 깜박임 횟수나 눈을 감고 있는 시간등을 측정하여
 수업 or 강의의 집중도를 웹에 데이터로 표시하는 프로젝트
 
-### 진행 상황
+## 진행 상황
 
 데이터 수집 -> 전처리 -> 라벨링 -> 학습 순서로 진행 예정
 
@@ -18,30 +18,32 @@
 
 1주차에 사용한 코드에서는 haarcascade를 사용했는데 마스크를 쓰고 있으면 얼굴로 인식하지 않는 문제가 발생한다.
 
+***
 
-## 220928 회의 내용 및 진행상황
+# 220928 회의 내용 및 진행상황
 
-### 회의 내용
+## 회의 내용
  이번 주는 페이지 레이아웃을 같이 디자인했다.
 앞으로는 아직 미완성인 페이지 레이아웃을 다듬고 얼굴인식이 되어 나온 사진 파일들을 라벨링 하여 프로그램에 학습 시킬 계획이다.
 
-### 진행 상황
+## 진행 상황
  처음에는 로그인 기능을 학생들(회원)과 관리자(교수 or 선생)으로 구상하였으나 수업 집중도를 데이터로 보여주는데 굳이 로그인 시스템을 두 가지로 나눌 필요가 없다고 판단하여 로그인은 관리자만 가능하도록 변경하고 관리자는 수업을 등록하는 기능과 자신의 수업 들을 관리할 수 있는 기능으로 편성했다.
 
 <img width="217" alt="스크린샷 2022-09-29 오전 9 09 02" src="https://user-images.githubusercontent.com/63188145/192909925-c87a6e31-4751-403f-9260-affb81dc4e6c.png">
 
  지난주에 마스크, 모자 등으로 얼굴이 가려지면 인식이 안되었던 문제를 해결하여 이제 마스크 모자등으로 얼굴이 가려져도 얼굴인식에 문제가 없다.
 
+***
 
-## 221005 회의 내용 및 진행상황
+# 221005 회의 내용 및 진행상황
 
-### 교수님의 피드백
+## 교수님의 피드백
 
-### 회의 내용
+## 회의 내용
 
 
 
-### 진행 상황
+## 진행 상황
 
 - 백엔드 진행 상황
     1. 서버 구축(node.js 의 express)
@@ -55,10 +57,11 @@
 ![캡스톤1](https://user-images.githubusercontent.com/63177849/194087797-2b30c44d-7e1a-4382-87ef-ccb634925878.png)
 ![캡스톤2](https://user-images.githubusercontent.com/63177849/194087816-481fe86f-8a1b-45c0-bec5-cd89c1d01078.png)
 
+***
 
-## 221012 회의 내용 및 진행상황
+# 221012 회의 내용 및 진행상황
 
-### 진행 상황
+## 진행 상황
 * **프로젝트 수정**<br/> 
     눈 깜박임과 환경변수를 통한 집중도 테스트 -> **눈 깜박임과 지역변수를 통하여 강의 평가의 정확성 측정 할 
     수 있는 강의 평가 사이트 제작**
@@ -66,7 +69,7 @@
     프로젝트를 진행함에 있어서 확실한 목적성이 없어 프로젝트가 유동적으로 변하고 그에 따라 UI가 계속적으로 
     변해, 확실한 목적성이 있는 프로젝트로 변경
 
-### 프로젝트 UI
+## 프로젝트 UI
 <초기 페이지><br/>
 ![로그인 페이지2](https://user-images.githubusercontent.com/96903384/195367662-6ecba8f4-d8af-475e-9ba1-84ed3927ec67.PNG)
 
@@ -103,7 +106,9 @@
 
 ![캡스톤 로그인 페이지](https://user-images.githubusercontent.com/63177849/195348891-c0d3d307-bc2b-4368-960e-88599ec9cdd6.jpg)
 
-## 221026 회의 내용 및 진행상황
+***
+
+# 221026 회의 내용 및 진행상황
 
 
 - 프론트 진행 사항
@@ -121,9 +126,11 @@
 
 -> 평소에는 숨겨져 있는 수업 등록 UI를 +버튼을 클릭하면 나타나고 수업을 선택하고 등록 완료 버튼을 클리하면 수업 목록에 새로운 엘리먼트로 버튼이 추가되는 구조입니다.
 
-## 201101 회의 내용 및 진행상황
+***
 
-- 백엔드 진행상황
+# 201101 회의 내용 및 진행상황
+
+## - 백엔드 진행상황
     1. class 등록 api 생성
     2. 검색 기능 구현 완료
     3. token의 유효성을 검사하는 middleware 생성
@@ -199,3 +206,87 @@ if(req.headers.authorization){
 
 ```
 
+## - 머신러닝 파트 진행상황
+
+### Learning Early Stopping
+
+![스크린샷 2022-11-01 오후 8 16 23](https://user-images.githubusercontent.com/63188145/199221429-0c473770-3977-4f47-b279-3e50cab3fda7.png)
+
+학습을 진행할 때 너무 많은 epoch는 overfitting을 일으키고 너무 적은 epoch는 underfitting을 일으키는데, 이러한 문제를 해결하기 위해 Early Stopping을 사용한다.
+
+![스크린샷 2022-11-01 오후 8 17 45](https://user-images.githubusercontent.com/63188145/199221484-cff04c93-eca7-4f23-9fcb-d15bbaf18f20.png)
+
+``` python
+
+early_stopping_calback = EarlyStopping(monitor='loss', patience=10)
+checkpointer = ModelCheckpoint(filepath=modelpath, monitor='loss', verbose=0, save_best_only=True)
+
+hist = model.fit(X_train, Y_train, batch_size=64, epochs=200, callbacks=[early_stopping_calback, checkpointer])
+
+```
+
+patience=10
+
+![스크린샷 2022-11-01 오후 8 34 27](https://user-images.githubusercontent.com/63188145/199227150-f0c8939d-2d2d-4bee-a367-d2add3ccd8ca.png)
+![스크린샷 2022-11-01 오후 8 34 39](https://user-images.githubusercontent.com/63188145/199227158-12946426-1cd8-4f57-bd97-cc59e113a035.png)
+
+patience=5
+![스크린샷 2022-11-01 오후 8 48 20](https://user-images.githubusercontent.com/63188145/199227167-e369a34e-e296-4207-a1c9-0dfc2a8bff4c.png)
+![스크린샷 2022-11-01 오후 8 48 43](https://user-images.githubusercontent.com/63188145/199227172-82fb14e7-d7e2-4355-a464-8e30f570af38.png)
+
+patience=3
+![스크린샷 2022-11-01 오후 8 51 00](https://user-images.githubusercontent.com/63188145/199227182-896f3921-18b4-478d-870d-cefeb1c71eb7.png)
+![스크린샷 2022-11-01 오후 8 51 12](https://user-images.githubusercontent.com/63188145/199227195-78ad85a8-1ba6-46c7-a1be-782aa523cc4d.png)
+
+patience=1
+![스크린샷 2022-11-01 오후 8 53 55](https://user-images.githubusercontent.com/63188145/199227202-56683fe5-f044-4457-ba32-d00599c46d75.png)
+![스크린샷 2022-11-01 오후 8 54 04](https://user-images.githubusercontent.com/63188145/199227222-31b9f47e-a5e4-4cf0-a36b-fbb897dad66a.png)
+
+### 모델 평가
+
+학습된 모델을 평가하는 방법은 여러 방법이 있다.
+
+<img width="772" alt="스크린샷 2022-11-01 오후 7 51 39" src="https://user-images.githubusercontent.com/63188145/199217308-e8d73fc3-8ce3-41a7-9335-e850106d8d03.png">
+
+* **정확도(Accuracy)**
+
+전체 데이터 중에 정확하게 예측한 데이터의 수
+
+ACC = TP + TN / TP + TN + FP + FN
+
+* **Log Loss**
+
+실제 답안에 해당하는 확률 값을 음의 로그를 취한 후 모두 더한 값의 평균
+
+100%의 확률(확신)로 답을 구한 경우 log loss는 -log(1.0) = 0, 80% 확률의 경우에는 -log(0.8) = 0.22314, 60% 확률의 경우에는 -log(0.6) = 0.51082
+이 값들의 평균
+
+* **정밀도(Precison)**
+
+양성으로 판단한 것 중 진짜 양성 비율
+
+PREC = TP / TP + FP
+
+* **재현율(ReCall)**
+
+진짜 양성인 것들 중에서 올바르게 양성으로 판단한 비율
+
+ReCall = TP / TP + FN
+
+* **F1 Score**
+
+F1 Score는 정밀도와 재현율을 결합하여 만든 지표이다. 정밀도와 재현율의 조화평균
+
+F1 Score = 2 * Prec * Recall/(Price + Recall)
+
+``` Python
+
+print('Test accuracy:', accuracy_score(Y_test, Y_pred))
+print('Test loss:', log_loss(Y_test, y_predicted))
+print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
+
+```
+
+결과 화면
+
+![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
