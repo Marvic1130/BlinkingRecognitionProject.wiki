@@ -292,13 +292,13 @@ print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
 ![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
 
 ## - 프론트 진행상황
-    1. 프로트 페이지 구조도
+### 1. 프로트 페이지 구조도
 ![](https://user-images.githubusercontent.com/63177849/199226181-8f136c6c-04a5-4f4c-b503-c71f0fbd2025.jpg)
 
-    2. 백엔드와 연결하여 로그인 및 회원가입 구현
-      -> 로컬서버에서 사용가능 회원가입시 로컬 DB에 회원정보가 저장되고 수업 목록 페이지가 뜸
+### 2. 백엔드와 연결하여 로그인 및 회원가입 구현
+-> 로컬서버에서 사용가능 회원가입시 로컬 DB에 회원정보가 저장되고 수업 목록 페이지가 뜸
 
-    3. 강의평가 페이지 제작
+### 3. 강의평가 페이지 제작
 ![강의평가페이지](https://user-images.githubusercontent.com/63177849/199224939-03da391a-5d4a-4793-9c1b-6b745742bc8c.jpg)
 1. html
 ```html
