@@ -290,3 +290,103 @@ print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
 결과 화면
 
 ![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
+
+- 프론트 진행상황
+    1. 프로트 페이지 구조도<br>
+![](https://user-images.githubusercontent.com/63177849/199226181-8f136c6c-04a5-4f4c-b503-c71f0fbd2025.jpg)
+
+    2. 백엔드와 연결하여 로그인 및 회원가입 구현
+      -> 로컬서버에서 사용가능 회원가입시 로컬 DB에 회원정보가 저장되고 수업 목록 페이지가 뜸
+
+    3. 강의평가 페이지 제작
+![강의평가페이지](https://user-images.githubusercontent.com/63177849/199224939-03da391a-5d4a-4793-9c1b-6b745742bc8c.jpg)
+1. html
+```html
+    <!-- 수업 등록 -->
+    <div class="registration-container">
+      <div class="classBox">
+        <h1 class="title">강의평가</h1>
+        <div class="formBox">
+          <!-- <form method="POST"> -->
+          <label for="classTitle" id="titleLabel"
+            >1. 강의에 얼마나 집중 했나요?</label
+          ><br />
+          <!-- 전체 영역 -->
+          <div class="progress1">
+            <!-- 프로그래스 바 -->
+            <div class="state1"><span id="percentage1"></span></div>
+          </div>
+
+          
+          <label for="classTime" id="timeLabel">
+            2. 강의에서 얻을 수 있는 점이 있었나요?</label
+          ><br />
+          <!-- 전체 영역 -->
+          <div class="progress2">
+            <!-- 프로그래스 바 -->
+            <div class="state2"><span id="percentage2"></span></div>
+          </div>
+
+          <label for="department" id="departmentLabel">
+            3. 강의가 만족스러웠나요?</label
+          ><br />
+          <!-- 전체 영역 -->
+          <div class="progress3">
+            <!-- 프로그래스 바 -->
+            <div class="state3"><span id="percentage3"></span></div>
+          </div>
+
+          <button id="registrationBtn">제출하기</button>
+          <!-- </form> -->
+        </div>
+      </div>
+    </div>
+```
+2. css
+```css
+/* 프로그래스 바 */
+.progress1, .progress2, .progress3 {
+  width: 75%;
+  height: 50px;
+  position: relative;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  cursor: pointer;
+  border: 1px solid black;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.state1, .state2, .state3 {
+  width: 0;
+  height: 50px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #448593;
+}
+
+#percentage1, #percentage2, #percentage3 {
+  line-height: 50px;
+  vertical-align: middle;
+}
+```
+3. javascript
+```javascript
+$(document).ready(function () {
+  //프로그래스 바를 클릭
+  $(".progress1").click(function (e) {
+    // 변수 x는 .progress의 left값에서 클릭한 위치의 X값을 뺀다.
+    // e.pageX는 화면에서 클릭한 X의 위치를 가져온다.
+    var x = e.pageX - $(".progress1").offset().left;
+    //변수 clickPercentage는 변수 x / .progress.너비
+    clickPercentage = x / $(".progress1").width();
+    //.state의 너비는 (.progress의 너비에서 변수 clickPercentage를 곱한 값);
+    $(".state1").width($(".progress1").width() * clickPercentage);
+    var percentage = clickPercentage * 100;
+    //Math.floor() 소수점 버림, 정수를 반환하는 함수
+    $("#percentage1").text(Math.floor(percentage));
+  });
+});
+```
