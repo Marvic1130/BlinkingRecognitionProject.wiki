@@ -206,99 +206,18 @@ if(req.headers.authorization){
 
 ```
 
-## - 머신러닝 파트 진행상황
-
-### Learning Early Stopping
-
-![스크린샷 2022-11-01 오후 8 16 23](https://user-images.githubusercontent.com/63188145/199221429-0c473770-3977-4f47-b279-3e50cab3fda7.png)
-
-학습을 진행할 때 너무 많은 epoch는 overfitting을 일으키고 너무 적은 epoch는 underfitting을 일으키는데, 이러한 문제를 해결하기 위해 Early Stopping을 사용한다.
-
-![스크린샷 2022-11-01 오후 8 17 45](https://user-images.githubusercontent.com/63188145/199221484-cff04c93-eca7-4f23-9fcb-d15bbaf18f20.png)
-
-``` python
-
-early_stopping_calback = EarlyStopping(monitor='loss', patience=10)
-checkpointer = ModelCheckpoint(filepath=modelpath, monitor='loss', verbose=0, save_best_only=True)
-
-hist = model.fit(X_train, Y_train, batch_size=64, epochs=200, callbacks=[early_stopping_calback, checkpointer])
-
-```
-
-patience=10
-
-![스크린샷 2022-11-01 오후 8 34 27](https://user-images.githubusercontent.com/63188145/199227150-f0c8939d-2d2d-4bee-a367-d2add3ccd8ca.png)
-![스크린샷 2022-11-01 오후 8 34 39](https://user-images.githubusercontent.com/63188145/199227158-12946426-1cd8-4f57-bd97-cc59e113a035.png)
-
-patience=5
-![스크린샷 2022-11-01 오후 8 48 20](https://user-images.githubusercontent.com/63188145/199227167-e369a34e-e296-4207-a1c9-0dfc2a8bff4c.png)
-![스크린샷 2022-11-01 오후 8 48 43](https://user-images.githubusercontent.com/63188145/199227172-82fb14e7-d7e2-4355-a464-8e30f570af38.png)
-
-patience=3
-![스크린샷 2022-11-01 오후 8 51 00](https://user-images.githubusercontent.com/63188145/199227182-896f3921-18b4-478d-870d-cefeb1c71eb7.png)
-![스크린샷 2022-11-01 오후 8 51 12](https://user-images.githubusercontent.com/63188145/199227195-78ad85a8-1ba6-46c7-a1be-782aa523cc4d.png)
-
-patience=1
-![스크린샷 2022-11-01 오후 8 53 55](https://user-images.githubusercontent.com/63188145/199227202-56683fe5-f044-4457-ba32-d00599c46d75.png)
-![스크린샷 2022-11-01 오후 8 54 04](https://user-images.githubusercontent.com/63188145/199227222-31b9f47e-a5e4-4cf0-a36b-fbb897dad66a.png)
-
-### 모델 평가
-
-학습된 모델을 평가하는 방법은 여러 방법이 있다.
-
-<img width="772" alt="스크린샷 2022-11-01 오후 7 51 39" src="https://user-images.githubusercontent.com/63188145/199217308-e8d73fc3-8ce3-41a7-9335-e850106d8d03.png">
-
-* **정확도(Accuracy)**
-
-전체 데이터 중에 정확하게 예측한 데이터의 수
-
-ACC = TP + TN / TP + TN + FP + FN
-
-* **Log Loss**
-
-실제 답안에 해당하는 확률 값을 음의 로그를 취한 후 모두 더한 값의 평균
-
-100%의 확률(확신)로 답을 구한 경우 log loss는 -log(1.0) = 0, 80% 확률의 경우에는 -log(0.8) = 0.22314, 60% 확률의 경우에는 -log(0.6) = 0.51082
-이 값들의 평균
-
-* **정밀도(Precison)**
-
-양성으로 판단한 것 중 진짜 양성 비율
-
-PREC = TP / TP + FP
-
-* **재현율(ReCall)**
-
-진짜 양성인 것들 중에서 올바르게 양성으로 판단한 비율
-
-ReCall = TP / TP + FN
-
-* **F1 Score**
-
-F1 Score는 정밀도와 재현율을 결합하여 만든 지표이다. 정밀도와 재현율의 조화평균
-
-F1 Score = 2 * Prec * Recall/(Price + Recall)
-
-``` Python
-
-print('Test accuracy:', accuracy_score(Y_test, Y_pred))
-print('Test loss:', log_loss(Y_test, y_predicted))
-print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
-
-```
-
-결과 화면
-
-![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
-
 ## - 프론트 진행상황
+
 ### 1. 프로트 페이지 구조도
+
 ![](https://user-images.githubusercontent.com/63177849/199226181-8f136c6c-04a5-4f4c-b503-c71f0fbd2025.jpg)
 
 ### 2. 백엔드와 연결하여 로그인 및 회원가입 구현
+
 -> 로컬서버에서 사용가능 회원가입시 로컬 DB에 회원정보가 저장되고 수업 목록 페이지가 뜸
 
 ### 3. 강의평가 페이지 제작
+
 ![강의평가페이지](https://user-images.githubusercontent.com/63177849/199224939-03da391a-5d4a-4793-9c1b-6b745742bc8c.jpg)
 1. html
 ```html
@@ -390,3 +309,88 @@ $(document).ready(function () {
   });
 });
 ```
+
+## - 머신러닝 파트 진행상황
+
+### Learning Early Stopping
+
+![스크린샷 2022-11-01 오후 8 16 23](https://user-images.githubusercontent.com/63188145/199221429-0c473770-3977-4f47-b279-3e50cab3fda7.png)
+
+학습을 진행할 때 너무 많은 epoch는 overfitting을 일으키고 너무 적은 epoch는 underfitting을 일으키는데, 이러한 문제를 해결하기 위해 Early Stopping을 사용한다.
+
+![스크린샷 2022-11-01 오후 8 17 45](https://user-images.githubusercontent.com/63188145/199221484-cff04c93-eca7-4f23-9fcb-d15bbaf18f20.png)
+
+``` python
+
+early_stopping_calback = EarlyStopping(monitor='loss', patience=10)
+checkpointer = ModelCheckpoint(filepath=modelpath, monitor='loss', verbose=0, save_best_only=True)
+
+hist = model.fit(X_train, Y_train, batch_size=64, epochs=200, callbacks=[early_stopping_calback, checkpointer])
+
+```
+
+patience=10
+
+![스크린샷 2022-11-01 오후 8 34 27](https://user-images.githubusercontent.com/63188145/199227150-f0c8939d-2d2d-4bee-a367-d2add3ccd8ca.png)
+![스크린샷 2022-11-01 오후 8 34 39](https://user-images.githubusercontent.com/63188145/199227158-12946426-1cd8-4f57-bd97-cc59e113a035.png)
+
+patience=5
+![스크린샷 2022-11-01 오후 8 48 20](https://user-images.githubusercontent.com/63188145/199227167-e369a34e-e296-4207-a1c9-0dfc2a8bff4c.png)
+![스크린샷 2022-11-01 오후 8 48 43](https://user-images.githubusercontent.com/63188145/199227172-82fb14e7-d7e2-4355-a464-8e30f570af38.png)
+
+patience=3
+![스크린샷 2022-11-01 오후 8 51 00](https://user-images.githubusercontent.com/63188145/199227182-896f3921-18b4-478d-870d-cefeb1c71eb7.png)
+![스크린샷 2022-11-01 오후 8 51 12](https://user-images.githubusercontent.com/63188145/199227195-78ad85a8-1ba6-46c7-a1be-782aa523cc4d.png)
+
+patience=1
+![스크린샷 2022-11-01 오후 8 53 55](https://user-images.githubusercontent.com/63188145/199227202-56683fe5-f044-4457-ba32-d00599c46d75.png)
+![스크린샷 2022-11-01 오후 8 54 04](https://user-images.githubusercontent.com/63188145/199227222-31b9f47e-a5e4-4cf0-a36b-fbb897dad66a.png)
+
+### 모델 평가
+
+학습된 모델을 평가하는 방법은 여러 방법이 있다.
+
+<img width="772" alt="스크린샷 2022-11-01 오후 7 51 39" src="https://user-images.githubusercontent.com/63188145/199217308-e8d73fc3-8ce3-41a7-9335-e850106d8d03.png">
+
+* **정확도(Accuracy)**
+
+전체 데이터 중에 정확하게 예측한 데이터의 수
+
+ACC = TP + TN / TP + TN + FP + FN
+
+* **Log Loss**
+
+실제 답안에 해당하는 확률 값을 음의 로그를 취한 후 모두 더한 값의 평균
+
+100%의 확률(확신)로 답을 구한 경우 log loss는 -log(1.0) = 0, 80% 확률의 경우에는 -log(0.8) = 0.22314, 60% 확률의 경우에는 -log(0.6) = 0.51082
+이 값들의 평균
+
+* **정밀도(Precison)**
+
+양성으로 판단한 것 중 진짜 양성 비율
+
+PREC = TP / TP + FP
+
+* **재현율(ReCall)**
+
+진짜 양성인 것들 중에서 올바르게 양성으로 판단한 비율
+
+ReCall = TP / TP + FN
+
+* **F1 Score**
+
+F1 Score는 정밀도와 재현율을 결합하여 만든 지표이다. 정밀도와 재현율의 조화평균
+
+F1 Score = 2 * Prec * Recall/(Price + Recall)
+
+``` Python
+
+print('Test accuracy:', accuracy_score(Y_test, Y_pred))
+print('Test loss:', log_loss(Y_test, y_predicted))
+print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
+
+```
+
+결과 화면
+
+![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
