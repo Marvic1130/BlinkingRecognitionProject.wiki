@@ -193,4 +193,9 @@ if(req.headers.authorization){
         res.status(401).json({error: "Auth Error"})
     }
 ```
+```javascript
+   //class를 등록할때 token의 유효성을 검사할수 있도록 middleware 설정하기
+   classRouter.route("/register").all(authToken).post(classes.register)
+
+```
 
