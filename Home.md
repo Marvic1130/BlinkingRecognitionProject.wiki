@@ -172,6 +172,10 @@ const { className, professor, department, classTime, place, people } = req.body;
     } catch (err) {
       console.log(err);};
 ```
+![image](https://user-images.githubusercontent.com/73984822/199511641-65b2ee87-bf8a-473c-bf74-d831b13efd52.png)
+
+![image](https://user-images.githubusercontent.com/73984822/199511795-5ab683f1-7f7a-404f-bcfb-dc9600f5307f.png)
+
 
 2. 검색 기능
 ```javascript
@@ -196,6 +200,8 @@ const { keyword } = req.params
         return res.status(401).json({ message : "일치하는 수업이 없습니다!"})
     }
 ```
+![image](https://user-images.githubusercontent.com/73984822/199520306-588e52b7-e81e-4af4-8ed9-a4c0d2649a7d.png)
+
 3.token의 유효성을 검사하는 middleware
 ```javascript
 if(req.headers.authorization){
@@ -223,6 +229,7 @@ if(req.headers.authorization){
    classRouter.route("/register").all(authToken).post(classes.register)
 
 ```
+->accessToken이 만료되었을때 재발행하는 코드 필요!
 
 ## - 프론트 진행상황
 
