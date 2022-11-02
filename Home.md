@@ -166,9 +166,8 @@ const { className, professor, department, classTime, place, people } = req.body;
         classTime,
         place,
         people,
-        userId : req.user.userId
       });
-      return res.json({userId , className, professor, department, classTime, place, people}).redirect("/")
+      return res.json({className, professor, department, classTime, place, people}).redirect("/")
     } catch (err) {
       console.log(err);};
 ```
@@ -179,26 +178,33 @@ const { className, professor, department, classTime, place, people } = req.body;
 
 2. 검색 기능
 ```javascript
-const { keyword } = req.params
-    const item = Class.findAll({
-        where :{
-            [Op.or]: [
-                {
-                    className :{
-                        [Op.like] : `%${keyword}%`
-                    }
-                },
-                {
-                    professor : {
-                        [Op.like] : `%${keyword}%`
-                }
-            }
-            ]
-        }
-    })
-    if(item.length === 0){
-        return res.status(401).json({ message : "일치하는 수업이 없습니다!"})
+module.exports.find = async (req, res) => {
+  const { keyword } = req.query;
+  try {
+    const item = await Class.findAll({
+      where: {
+        [Op.or]: [
+          {
+            className: {
+              [Op.like]: `%${keyword}%`,
+            },
+          },
+          {
+            professor: {
+              [Op.like]: `%${keyword}%`,
+            },
+          },
+        ],
+      },
+    });
+    if (item.length === 0) {
+      return res.status(401).json({ message: "일치하는 수업이 없습니다!" });
     }
+    return res.json({ item });
+  } catch (err) {
+   ; console.log(err)
+  }
+};
 ```
 ![image](https://user-images.githubusercontent.com/73984822/199520306-588e52b7-e81e-4af4-8ed9-a4c0d2649a7d.png)
 
