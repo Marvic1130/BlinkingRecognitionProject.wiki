@@ -229,6 +229,7 @@ if(req.headers.authorization){
     }else{
         res.status(401).json({error: "Auth Error"})
     }
+
 ```
 ```javascript
    //class를 등록할때 token의 유효성을 검사할수 있도록 middleware 설정하기
