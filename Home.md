@@ -130,6 +130,24 @@
 
 # 201101 회의 내용 및 진행상황
 
+## branch 구성
+
+![1](https://user-images.githubusercontent.com/96903384/199461810-a79dc67b-5bf8-42fe-965c-48553b27a237.PNG)
+![7](https://user-images.githubusercontent.com/96903384/199461833-2f3b8b75-a078-487a-b71a-06204cdff952.PNG)
+![2](https://user-images.githubusercontent.com/96903384/199461846-e66c1908-388b-4e82-87cf-f186e7db8797.PNG)
+![3](https://user-images.githubusercontent.com/96903384/199461853-e4b2d5c3-7961-4797-9fb9-d6f79082e6f6.PNG)
+![4](https://user-images.githubusercontent.com/96903384/199461863-4e1a5e02-413c-49b9-a6e8-bc9541344276.PNG)
+![5](https://user-images.githubusercontent.com/96903384/199461869-d833be8f-139a-4449-a37b-99a784d8d49d.PNG)
+![6](https://user-images.githubusercontent.com/96903384/199461883-96890013-7af8-455f-883e-9a096f2ac173.PNG)
+
+**main branch** :  프로젝트가 완성되었을 때 최종적으로 병합하기 위한 브랜치<br/>
+**jaeyoun miji hyemi yeseong jungseok branch**: 각자 이름으로 브랜치를 구성하여 각자 자신이 만든 파트별 작업을 진행하는 브랜치<br/>
+**back branch** : backend 기능 구현이 모두 완료 되었을 때 병합을 위한 브랜치
+
+**최근 브랜치 이동경로**<br/>
+<img width="893" alt="KakaoTalk_20221102_154446638" src="https://user-images.githubusercontent.com/96903384/199462496-cef36973-e941-4d98-ac8b-cf9b03c513bb.png">
+
+
 ## - 백엔드 진행상황
     1. class 등록 api 생성
     2. 검색 기능 구현 완료
