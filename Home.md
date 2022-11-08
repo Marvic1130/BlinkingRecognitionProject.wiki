@@ -426,3 +426,120 @@ print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
 결과 화면
 
 ![스크린샷 2022-11-01 오후 8 16 48](https://user-images.githubusercontent.com/63188145/199221347-37d76311-83e5-41b2-a575-c0af336163d6.png)
+
+***
+
+# 201101 회의 내용 및 진행상황
+
+## - 프론트 진행상황
+
+### 1. 수업 집중도 데이터 페이지 구현
+
+![데이터페이지](https://user-images.githubusercontent.com/63177849/200557731-9ce832ae-0c81-4b01-b793-4b57cf87ead3.png)
+
+-> 실제 수업의 집중도와 학생이 강의평가에서 평가한 집중도 데이터를 수치화해 그래프로 표현
+
+### 2. 수업 집중도 데이터 페이지 핵심 코드
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
+<canvas id="canvas" style="display: inline-block; width: 450px; height: 350px; position: relative; right: 45px;"></canvas
+          ><br />
+          <div class="labelBoxStick">
+            <label for="realDataStick" id="realDataStick">실제 집중도</label>
+            <br />
+            <label for="lectureDataStick" id="lectureDataStick"
+              >강의평가 집중도</label
+            ><br />
+          </div>
+          <div class="progress-bar-real">
+            <div class="progressReal"></div>
+          </div>
+          <div class="progress-bar-lecture">
+            <div class="progressLecture"></div>
+          </div>
+```
+
+``` javascript
+// chart
+new Chart(document.getElementById("canvas"), {
+  type: "line",
+  data: {
+    labels: ["1", "2", "3", "4", "5", "6", "7"],
+    datasets: [
+      {
+        label: "수업 집중도",
+        data: [10, 3, 30, 23, 10, 5, 50],
+        borderColor: "rgba(255, 201, 14, 1)",
+        fill: true,
+        lineTension: 0, // 직선을 그리려면 0
+      },
+      {
+        label: "강의평가 집중도",
+        data: [1, 3, 15, 10, 25, 30, 5],
+        borderColor: "skyblue",
+        fill: true,
+        lineTension: 0,
+      },
+    ],
+  },
+  options: {
+    responsive: false, // false면 차트 크기 조정 가능
+    title: {
+      display: true,
+      text: "수업 + 강의평가 집중도",
+    },
+    tooltips: {
+      // 그래프에 마우스 대면 데이터 텍스트로 보여주는 툴팁
+      mode: "index", // 동일한 인데스인 항목을 찾습니다.
+      intersect: false, // 툴팁 모드는 마우스 위치가 요소를 교차할 때만 적용
+    },
+    hover: {
+      mode: "nearest", // 점과 가장 가까운 거리에 있는 항목들을 가져옵니다.
+      intersect: true,
+    },
+    scales: {
+      xAxes: [
+        {
+          // x축
+          display: true,
+          scaleLabel: {
+            display: true,
+            labelString: "hour",
+          },
+        },
+      ],
+      yAxes: [
+        {
+          // y축
+          display: true,
+          ticks: {
+            suggestedMin: 0,
+          },
+          scaleLabel: {
+            display: true,
+            labelString: "concentration",
+          },
+        },
+      ],
+    },
+  },
+});
+
+// 막대 그래프
+const progressReal = document.querySelector(".progressReal");
+const progressLecture = document.querySelector(".progressLecture");
+
+let realData = 80;
+let lectureData = 20;
+
+progressReal.style.width = realData;
+progressReal.innerHTML = `<span>${realData}%</span>`;
+
+progressLecture.style.width = realData;
+progressLecture.innerHTML = `<span>${lectureData}%</span>`;
+
+```
+
+### 3. 향후 계획
+-> 백엔드와 연계하는 작업을 주로 할 예정이고 웹페이지가 완성되면 수집한 데이터로 테스트 시험해 볼 예정
