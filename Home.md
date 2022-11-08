@@ -543,3 +543,153 @@ progressLecture.innerHTML = `<span>${lectureData}%</span>`;
 
 ### 3. 향후 계획
 -> 백엔드와 연계하는 작업을 주로 할 예정이고 웹페이지가 완성되면 수집한 데이터로 테스트 시험해 볼 예정
+
+## 백엔드 진행 상황
+1.passport-jwt 로그인 구현
+2. 강의 평가  DB테이블 구축
+
+``` javascript
+const passport = require("passport");
+const { Strategy: LocalStrategy } = require("passport-local");
+
+const bcrypt = require("bcrypt");
+
+const Student = require("../models/Student");
+
+const passportConfig = { usernameField: "id", passwordField: "pw" };
+
+const passportVerify = async (id, pw, done) => {
+  try {
+    const user = await Student.findOne({ where: { id } });
+    if (!user) {
+      done(null, false, { message: "존재하지 않는 사용자 입니다." });
+      return;
+    }
+
+    const compareResult = await bcrypt.compare(pw, user.pw);
+
+    if (compareResult) {
+      done(null, user);
+      return;
+    }
+
+    done(null, false, { reason: "올바르지 않은 비밀번호 입니다." });
+  } catch (error) {
+    console.error(error);
+    done(error);
+  }
+};
+
+module.exports = () => {
+  passport.use("local", new LocalStrategy(passportConfig, passportVerify));
+};
+```
+
+``` javascript
+module.exports.login = async (req, res) => {
+  try {
+    // 아까 local로 등록한 인증과정 실행
+    passport.authenticate("local", (passportError, user, info) => {
+      // 인증이 실패했거나 유저 데이터가 없다면 에러 발생
+      if (passportError || !user) {
+        res.status(400).json({ message: info });
+        return;
+      }
+      // user데이터를 통해 로그인 진행
+      req.login(user, { session: false }, (loginError) => {
+        if (loginError) {
+          res.send(loginError);
+          return;
+        }
+        // 클라이언트에게 JWT생성 후 반환
+        const token = jwt.sign(
+          { id: user.id, name: user.name, auth: user.auth },
+          process.env.ACCESS_SECRET,
+          { expiresIn: "1m", issuer: "jungseok" }
+        );
+        const refresh = jwt.sign(
+          {
+            id: user.id,
+            name: user.name,
+            auth: user.auth,
+          },
+          process.env.REFRESH_SECRET,
+          { expiresIn: "10m", issuer: "jungseok" }
+        );
+        console.log("token: ", token);
+        console.log("refresh:", refresh);
+        res.redirect("/main");
+      });
+    })(req, res);
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+};
+```
+![로그인](https://user-images.githubusercontent.com/96903384/200614480-9e2f05cb-d54a-4488-819e-0ff1854be078.PNG)
+
+![토큰](https://user-images.githubusercontent.com/96903384/200614575-53bfa15f-746f-4484-9965-7dc4011cd74c.PNG)
+
+![로그인 오류](https://user-images.githubusercontent.com/96903384/200614516-c2ae02d4-8c96-4d6b-a2d3-702e0d5d5eb3.PNG)
+
+2.강의평가 DB구축
+``` javascript
+const Sequelize = require("sequelize");
+//
+module.exports = class User extends Sequelize.Model {
+  static init(sequelize) {
+    return super.init(
+      {
+        q1: {
+          type: Sequelize.INTEGER(20),
+          allowNull: false,
+        },
+        q2: {
+          type: Sequelize.INTEGER(20),
+          allowNull: false,
+        },
+        q3: {
+          type: Sequelize.INTEGER(20),
+          allowNull: false,
+        },
+        q4: {
+          type: Sequelize.INTEGER(20),
+          allowNull: false,
+        },
+        q5: {
+          type: Sequelize.INTEGER(20),
+          allowNull: false,
+        },
+        q6: {
+          type: Sequelize.STRING(255),
+          allowNull: false,
+        },
+      },
+      {
+        sequelize,
+        timestamps: false,
+        underscored: false,
+        modelName: "Evaluation", // 모델 이름을 설정, 노드 프로젝트에서 사용
+        tableName: "Evaluation",
+        paranoid: false,
+        charset: "utf8", //한글을 입력하기 위한 설정
+        collate: "utf8_general_ci", //한글을 입력하기 위한 설정
+      }
+    );
+  }
+
+  static associate(db) {
+    db.Evaluation.belongsTo(db.Class, {
+      foreignKey: "CevaluationId",
+      sourceKey: "id",
+    });
+  }
+};
+```
+![강의평가 질문 디비](https://user-images.githubusercontent.com/96903384/200617177-9869db0e-0e21-4799-80e9-d5392b32b14c.PNG)
+
+
+
+
+
