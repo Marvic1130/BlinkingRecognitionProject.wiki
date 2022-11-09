@@ -689,6 +689,18 @@ module.exports = class User extends Sequelize.Model {
 ```
 ![강의평가 질문 디비](https://user-images.githubusercontent.com/96903384/200617177-9869db0e-0e21-4799-80e9-d5392b32b14c.PNG)
 
+## 머신러닝 진행상황
+
+저번주에는 약 3000개의 데이터를 가지고 학습하여 아래와 같은 결과를 얻을 수 있었다.
+
+![199227222-31b9f47e-a5e4-4cf0-a36b-fbb897dad66a](https://user-images.githubusercontent.com/63188145/200745406-c92bc79a-240d-4639-8bd3-d474983e97cb.png)
+
+이번주에는 약 4000개의 데이터를 학습하여 아래와 같은 결과가 나왔다.
+
+<img width="320" alt="스크린샷 2022-11-09 오후 2 05 59" src="https://user-images.githubusercontent.com/63188145/200745573-19643455-f169-41d6-806e-149cc33767f5.png">
+
+![스크린샷 2022-11-08 오후 11 07 14](https://user-images.githubusercontent.com/63188145/200745586-b5c88870-5b27-45ad-bef1-4278223b8e0e.png)
+
 
 
 
