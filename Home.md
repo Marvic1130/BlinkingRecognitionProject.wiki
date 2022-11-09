@@ -429,7 +429,7 @@ print("F1-score: {:.2%}".format(f1_score(Y_test, Y_pred, average='macro')))
 
 ***
 
-# 201101 회의 내용 및 진행상황
+# 201108 회의 내용 및 진행상황
 
 ## - 프론트 진행상황
 
