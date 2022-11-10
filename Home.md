@@ -545,7 +545,7 @@ progressLecture.innerHTML = `<span>${lectureData}%</span>`;
 -> 백엔드와 연계하는 작업을 주로 할 예정이고 웹페이지가 완성되면 수집한 데이터로 테스트 시험해 볼 예정
 
 ## 백엔드 진행 상황
-1.passport-jwt 로그인 구현
+1.passport 로그인 구현
 2. 강의 평가  DB테이블 구축
 
 ``` javascript
