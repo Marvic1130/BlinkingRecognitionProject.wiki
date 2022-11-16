@@ -702,6 +702,6 @@ module.exports = class User extends Sequelize.Model {
 ![스크린샷 2022-11-08 오후 11 07 14](https://user-images.githubusercontent.com/63188145/200745586-b5c88870-5b27-45ad-bef1-4278223b8e0e.png)
 
 
-
+# [이후 진행 상황](https://github.com/Marvic1130/VideoProcessingBasedLectureEvaluation/wiki)
 
 
